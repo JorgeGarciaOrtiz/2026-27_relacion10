@@ -78,24 +78,34 @@ function inicioCuerpo(string $cabecera, ?array $ubicacion = null)
 
             <div id="barraMenu">
                 <ul>
+                    <!-- El botón "Inicio" lo ve todo el mundo -->
                     <li><a href="/index.php">Inicio</a></li>
 
                     <!-- Estos botones solo los ve un usuario validado -->
                     <?php if ($acceso->hayUsuario()) { ?>
-                        <li><a href="/aplicacion/practicas">Ejercicios</a></li>
-                        <li><a href="/aplicacion/personalizar/index.php">Información</a></li>
 
-                        <!-- El botón Personalizar solo lo ve quien tiene el permiso 1, si pongo el permiso 3 no se verá -->
-                        <?php if ($acceso->puedePermiso(1)) { ?>
-                            <li><a href="/aplicacion/personalizar/personalizar.php">Personalizar</a></li>
+                        <!-- El botón "Mi perfil" lo ve cualquier usuario validado -->
+                        <li><a href="/aplicacion/acceso/miPerfil.php">Mi perfil</a></li>
+
+                        <!-- Los botones "Productos" y "Categorías" los ven quienes tienen el permiso 9 -->
+                        <?php if ($acceso->puedePermiso(9)) { ?>
+                            <li><a href="/aplicacion/productos/index.php">Productos</a></li>
+                            <li><a href="/aplicacion/categorias/index.php">Categorías</a></li>
                         <?php } ?>
 
-                        <li><a href="/aplicacion/texto/verTextos.php">Ver textos</a></li>
-
-                        <!-- El botón Usuarios solo lo ve quien tiene el permiso 2 -->
-                        <?php if ($acceso->puedePermiso(2)) { ?>
+                        <!-- El botón "Usuarios" solo lo ve el administrador (permiso 10) -->
+                        <?php if ($acceso->puedePermiso(10)) { ?>
                             <li><a href="/aplicacion/usuarios/index.php">Usuarios</a></li>
                         <?php } ?>
+
+                        <!-- El botón "Mis compras" lo ve cualquier usuario validado -->
+                        <li><a href="/aplicacion/compras/misCompras.php">Mis compras</a></li>
+
+                        <!-- El botón "Cesta de la compra" solo lo ven quienes tienen el permiso 8 -->
+                        <?php if ($acceso->puedePermiso(8)) { ?>
+                            <li><a href="/aplicacion/compras/cesta.php">Cesta de la compra</a></li>
+                        <?php } ?>
+
                     <?php } ?>
                 </ul>
             </div>

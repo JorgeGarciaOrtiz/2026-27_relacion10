@@ -2,19 +2,19 @@
 
 /* ============ VARIABLES DE COLOR ============ */
 :root {
-    --fondo-pagina: #12141f;
-    --fondo-documento: #1b1e2e;
-    --fondo-bloque: #272b42;
-    --fondo-campo: #222538;
-    --texto: #eceefb;
-    --borde: #3f4468;
-    --boton: #5a4fcf;
-    --boton-hover: #7a6ff0;
-    --error-fondo: #3d1a2a;
-    --error: #ff7b9c;
-    --warning-fondo: #3b2f14;
-    --warning: #ffc857;
-    --enlace-hover: #7ee8d8;
+    --fondo-pagina: #f1f3f6;
+    --fondo-documento: #ffffff;
+    --fondo-bloque: #eef1f6;
+    --fondo-campo: #ffffff;
+    --texto: #1f2937;
+    --borde: #d6dbe4;
+    --boton: #f97316;
+    --boton-hover: #ea580c;
+    --error-fondo: #fde8ec;
+    --error: #b4233f;
+    --warning-fondo: #fff4d6;
+    --warning: #8a5a00;
+    --enlace-hover: #ea580c;
 }
 
 /* ============ BASE ============ */
@@ -197,7 +197,6 @@ table.xdebug-error td {
 
 #barraMenu li:hover {
     background-color: var(--boton-hover);
-    /* transform: translateY(-2px); */
 }
 
 #barraMenu li a,
@@ -220,4 +219,45 @@ hr {
     width: 100%;
     border: none;
     border-top: thin solid var(--borde);
+}
+
+/* ============ ESTILO TIENDA ============ */
+#documento {
+    width: 1100px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+header {
+    border-bottom: 3px solid var(--boton);
+    margin-bottom: 10px;
+}
+
+#barraLogin {
+    text-align: right;
+}
+
+#barraMenu {
+    background-color: #1f2a44;
+}
+
+#barraMenu li {
+    background-color: transparent;
+    border: none;
+}
+
+#barraMenu li:hover {
+    background-color: var(--boton);
+}
+
+#barraMenu li a,
+#barraMenu li a:visited,
+#barraMenu li a:hover {
+    color: #ffffff;
+}
+
+.boton,
+.boton a,
+.boton a:visited {
+    color: #ffffff;
+    font-weight: bold;
 }

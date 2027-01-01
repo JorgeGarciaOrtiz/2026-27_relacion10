@@ -13,8 +13,8 @@ if (!$acceso->hayUsuario()) {
     exit;
 }
 
-// Si no tiene los permisos 2 y 3, muestro un error
-if (!$acceso->puedePermiso(2) || !$acceso->puedePermiso(3)) {
+// Si no tiene el permiso 10, muestro un error
+if (!$acceso->puedePermiso(10)) {
     paginaError("No tienes permiso para acceder a esta página");
     exit;
 }
@@ -33,13 +33,13 @@ $ubicacion = [
 // CONTROLADOR
 // ==========================================================
 
-// Cojo todos los roles de la ACL para el select (código => nombre)
+// Cojo todos los roles de la ACL para el select
 $roles = $acl->dameRoles();
 
 // Creamos un array para meter los posibles errores
 $errores = [];
 
-// Creo un array con los datos del formulario (valores por defecto)
+// Creo un array con los datos del formulario
 $datos = [
     "nick" => "",
     "nombre" => "",
@@ -49,7 +49,7 @@ $datos = [
     "provincia" => "",
     "cp" => "00000",
     "fecha_nacimiento" => "",
-    "role" => $acl->getCodRole("normales")
+    "role" => $acl->getCodRole("comprador")
 ];
 
 // Si se ha pulsado el botón de crear:

@@ -13,8 +13,8 @@ if (!$acceso->hayUsuario()) {
     exit;
 }
 
-// Si no tiene los permisos 2 y 3, muestro un error
-if (!$acceso->puedePermiso(2) || !$acceso->puedePermiso(3)) {
+// Si no tiene el permiso 10, muestro un error
+if (!$acceso->puedePermiso(10)) {
     paginaError("No tienes permiso para acceder a esta página");
     exit;
 }

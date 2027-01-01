@@ -13,8 +13,8 @@ if (!$acceso->hayUsuario()) {
     exit;
 }
 
-// Si no tiene el permiso 2 (acceso a tablas de administración), muestro un error
-if (!$acceso->puedePermiso(2)) {
+// Si no tiene el permiso 10 (acceso a los usuarios), muestro un error
+if (!$acceso->puedePermiso(10)) {
     paginaError("No tienes permiso para acceder a esta página");
     exit;
 }
@@ -116,7 +116,7 @@ finCabecera();
 
 // Cuerpo de la página
 inicioCuerpo($titulo, $ubicacion);
-cuerpo($usuarios, $filtros, $acceso->puedePermiso(3));
+cuerpo($usuarios, $filtros, $acceso->puedePermiso(10));
 finCuerpo();
 
 // ==========================================================

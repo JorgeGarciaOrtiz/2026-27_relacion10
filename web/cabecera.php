@@ -15,10 +15,8 @@ spl_autoload_register(function ($clase) {
 
     if (file_exists($fichero)) {
         require_once($fichero);
-
     } else if (file_exists($fichero2)) {
         require_once($fichero2);
-
     } else {
         throw new Exception("La clase $clase no se ha encontrado.");
     }
@@ -42,32 +40,18 @@ $acl = new ACLBD($servidor, $usuario, $contrasenia, $basedatos);
 // Si todavía no hay roles en la BD, creo los roles iniciales
 if (!$acl->dameRoles()) {
 
-    // Role normal: solo permiso 1
-    $acl->anadirRole("normales", [1 => true]);
+    // Role comprador: permiso 8 (comprar)
+    $acl->anadirRole("comprador", [8 => true]);
 
-    // Role administrador: permisos 1, 2 (acceso a tablas) y 3 (edición de tablas)
-    $acl->anadirRole("administradores", [1 => true, 2 => true, 3 => true]);
+    // Role administrativo: permisos 8 (comprar) y 9 (CRUDS menos usuarios)
+    $acl->anadirRole("administrativo", [8 => true, 9 => true]);
+
+    // Role administrador: permisos 9 (CRUDS) y 10 (usuarios)
+    $acl->anadirRole("administrador", [9 => true, 10 => true]);
 
     // Usuario administrador inicial para poder entrar al CRUD
-    $acl->anadirUsuario("Jorge García", "jorge", "jorge1234", $acl->getCodRole("administradores"));
+    $acl->anadirUsuario("Jorge García", "jorge", "jorge1234", $acl->getCodRole("administrador"));
 }
 
 // Creo el objeto Acceso: guarda quién está conectado en este momento
 $acceso = new Acceso();
-
-// Creo una constante para los colores del texto
-const COLORESTEXTO = [
-    "negro" => "black",
-    "azul" => "blue",
-    "blanco" => "white",
-    "rojo" => "red",
-];
-
-// Creo una constante para los colores de fondo
-const COLORESFONDO = [
-    "blanco" => "white",
-    "rojo" => "red",
-    "verde" => "green",
-    "azul" => "blue",
-    "amarillo" => "yellow"
-];
