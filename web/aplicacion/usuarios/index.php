@@ -8,7 +8,8 @@ if (!$acceso->hayUsuario()) {
 
     // Guardo la página a la que quería entrar para volver después del login
     $_SESSION["volver"] = $_SERVER["REQUEST_URI"];
-
+    
+    // Mando al usuario al login y paro la ejecución de la página
     header("Location: /aplicacion/acceso/login.php");
     exit;
 }
@@ -32,7 +33,12 @@ $ubicacion = [
 // CONTROLADOR
 // ==========================================================
 
-// Me conecto a la base de datos (las variables vienen de acceso_bd.php, incluido en la cabecera)
+/** @var string $servidor */
+/** @var string $usuario */
+/** @var string $contrasenia */
+/** @var string $basedatos */
+
+// Me conecto a la base de datos
 $bd = mysqli_connect($servidor, $usuario, $contrasenia, $basedatos);
 
 // Si no se ha podido conectar:

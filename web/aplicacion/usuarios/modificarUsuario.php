@@ -43,7 +43,12 @@ if ($cod == -1) {
     exit;
 }
 
-// Me conecto a la base de datos (las variables vienen de acceso_bd.php, incluido en la cabecera)
+/** @var string $servidor */
+/** @var string $usuario */
+/** @var string $contrasenia */
+/** @var string $basedatos */
+
+// Me conecto a la base de datos
 $bd = mysqli_connect($servidor, $usuario, $contrasenia, $basedatos);
 
 // Si no se ha podido conectar:
@@ -123,6 +128,11 @@ if (isset($_POST["modificar"])) {
     // Si es muy largo dará error
     if (!validaCadena($nombre, 50, "")) {
         $errores["nombre"][] = "El nombre tiene como máximo 50 caracteres";
+    }
+
+    // Si está vacío dará error
+    if ($nombre === "") {
+        $errores["nombre"][] = "El nombre es obligatorio";
     }
 
     // Guardamos el nombre para mostrarlo en el formulario
@@ -333,7 +343,7 @@ if (isset($_POST["modificar"])) {
     // Si no ha habido ningún error:
     if (count($errores) === 0) {
 
-        // Escapo los textos para evitar inyección SQL
+        // Protejo los textos para que las comillas no rompan la consulta
         $nombreBD = $bd->escape_string($datos["nombre"]);
         $nifBD = $bd->escape_string($datos["nif"]);
         $direccionBD = $bd->escape_string($datos["direccion"]);
@@ -375,10 +385,10 @@ if (isset($_POST["modificar"])) {
             // Guardo el error
             $errores["general"][] = "Se ha producido un error al modificar el usuario";
         } else {
-            // Actualizo también la ACL: el nombre (tiene que ser el mismo en las dos tablas)
+            // Actualizo también el nombre en la ACL ya que el nombre tiene que ser el mismo en las dos tablas
             $acl->setNombre($codAcl, $datos["nombre"]);
 
-            // La contraseña, solo si se ha escrito una nueva
+            // Si la casilla no está vacía, cambio la contraseña; si lo está, se queda la de antes
             if ($contrasena !== "") {
                 $acl->setContrasenia($codAcl, $contrasena);
             }

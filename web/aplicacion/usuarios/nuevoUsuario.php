@@ -309,7 +309,12 @@ if (isset($_POST["crear"])) {
     // Si no ha habido ningún error:
     if (count($errores) === 0) {
 
-        // Me conecto a la base de datos (las variables vienen de acceso_bd.php, incluido en la cabecera)
+        /** @var string $servidor */
+        /** @var string $usuario */
+        /** @var string $contrasenia */
+        /** @var string $basedatos */
+
+        // Me conecto a la base de datos
         $bd = mysqli_connect($servidor, $usuario, $contrasenia, $basedatos);
 
         // Si no se ha podido conectar:
@@ -322,7 +327,7 @@ if (isset($_POST["crear"])) {
         // Uso utf8 para que salgan bien las tildes y la ñ
         $bd->set_charset("utf8");
 
-        // Escapo los textos para evitar inyección SQL
+        // Protejo los textos para que las comillas no rompan la consulta
         $nickBD = $bd->escape_string($datos["nick"]);
         $nombreBD = $bd->escape_string($datos["nombre"]);
         $nifBD = $bd->escape_string($datos["nif"]);

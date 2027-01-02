@@ -43,7 +43,12 @@ if ($cod == -1) {
     exit;
 }
 
-// Me conecto a la base de datos (las variables vienen de acceso_bd.php, incluido en la cabecera)
+/** @var string $servidor */
+/** @var string $usuario */
+/** @var string $contrasenia */
+/** @var string $basedatos */
+
+// Me conecto a la base de datos
 $bd = mysqli_connect($servidor, $usuario, $contrasenia, $basedatos);
 
 // Si no se ha podido conectar:
